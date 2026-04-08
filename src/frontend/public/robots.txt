@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rocher-snb.caffeine.xyz/sitemap.xml

@@ -1,0 +1,21 @@
+{
+  "overview": "A streetwear e-commerce store (Rocher SNB) with an admin panel, order management with cancellation notifications, and SEO optimization for baggy pants, gym tshirts, and streetwear keywords.",
+  "features": [
+    "Admin panel with instant settings save",
+    "Order management with cancellation alerts",
+    "SEO optimization for streetwear keywords",
+    "Product showcase with collections",
+    "Responsive navigation and layout",
+    "robots.txt and sitemap.xml for Google indexing"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "streetwear",
+    "ecommerce",
+    "admin",
+    "fashion",
+    "orders",
+    "seo"
+  ],
+  "last_updated": "2026-04-08T17:27:08.242Z"
+}

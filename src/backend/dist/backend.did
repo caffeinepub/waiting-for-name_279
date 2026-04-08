@@ -1,0 +1,55 @@
+type Timestamp = int;
+type SocialLinks = 
+ record {
+   instagram: text;
+   tiktok: text;
+   twitter: text;
+ };
+type Settings = 
+ record {
+   contactEmail: text;
+   featuredCollection: text;
+   socialLinks: SocialLinks;
+   storeName: text;
+   tagline: text;
+ };
+type OrderSummary = 
+ record {
+   activeCount: nat;
+   cancelledCount: nat;
+ };
+type OrderStatus = 
+ variant {
+   active;
+   cancelled;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   customerName: text;
+   id: OrderId;
+   product: text;
+   quantity: nat;
+   status: OrderStatus;
+ };
+type AdminNotification = 
+ record {
+   customerName: text;
+   id: nat;
+   isRead: bool;
+   message: text;
+   orderId: OrderId;
+   timestamp: Timestamp;
+ };
+service : {
+  addOrder: (customerName: text, product: text, quantity: nat) -> (Order);
+  cancelOrder: (id: OrderId) -> (opt Order);
+  getAdminNotifications: () -> (vec AdminNotification) query;
+  getDashboardSummary: () -> (OrderSummary) query;
+  getOrder: (id: OrderId) -> (opt Order) query;
+  getSettings: () -> (opt Settings) query;
+  listOrders: () -> (vec Order) query;
+  markNotificationsRead: () -> ();
+  saveSettings: (input: Settings) -> ();
+}

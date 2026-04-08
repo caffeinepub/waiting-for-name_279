@@ -1,0 +1,55 @@
+// Version: 1.0.0
+type AdminNotification__106916862 = AdminNotification__596227883;
+type AdminNotification__596227883 =
+  {
+    customerName : Text;
+    id : Nat;
+    isRead : Bool;
+    message : Text;
+    orderId : OrderId__197865225;
+    timestamp : Timestamp__301639476
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type OrderId__197865225 = Nat;
+type OrderStatus__272730104 = {#active; #cancelled};
+type Order__141779993 =
+  {
+    createdAt : Timestamp__301639476;
+    customerName : Text;
+    id : OrderId__197865225;
+    product : Text;
+    quantity : Nat;
+    status : OrderStatus__272730104
+  };
+type Order__645163560 = Order__141779993;
+type Settings__725970704 = Settings__831483091;
+type Settings__831483091 =
+  {
+    contactEmail : Text;
+    featuredCollection : Text;
+    socialLinks : SocialLinks__597770396;
+    storeName : Text;
+    tagline : Text
+  };
+type SocialLinks__597770396 =
+  {instagram : Text; tiktok : Text; twitter : Text};
+type Timestamp__301639476 = Int;
+actor {
+  stable _seed : ();
+  stable var nextNotifId : {var val : Nat};
+  stable var nextOrderId : {var val : Nat};
+  stable notifications :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?AdminNotification__106916862]];
+      var elementIndex : Nat__490723111
+    };
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__645163560]];
+      var elementIndex : Nat__490723111
+    };
+  stable var settingsState : {var current : ?Settings__725970704}
+};
